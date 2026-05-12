@@ -1,0 +1,63 @@
+openapi: 3.0.0
+info:
+  title: Library API Mock
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:4010
+
+paths:
+  /books:
+    get:
+      summary: Get all books
+      responses:
+        '200':
+          description: List of books
+          content:
+            application/json:
+              example:
+                items:
+                  - id: "1"
+                    title: "Alice in Wonderland"
+                    author: "Lewis Carroll"
+                  - id: "2"
+                    title: "1984"
+                    author: "George Orwell"
+
+    post:
+      summary: Create a book
+      responses:
+        '201':
+          description: Book created
+          content:
+            application/json:
+              example:
+                id: "3"
+                title: "New Book"
+                author: "Unknown"
+
+  /books/{id}:
+    get:
+      summary: Get book by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Single book
+          content:
+            application/json:
+              example:
+                id: "1"
+                title: "Alice in Wonderland"
+                author: "Lewis Carroll"
+
+        '404':
+          description: Not found
+          content:
+            application/json:
+              example:
+                detail: "Book not found"
